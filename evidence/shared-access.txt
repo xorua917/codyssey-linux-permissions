@@ -1,0 +1,5 @@
+$ stat -c '%a %U:%G %n' /srv/practice/shared; sudo -u devuser cat /srv/practice/shared/note.txt; sudo -u guestuser cat /srv/practice/shared/note.txt
+2770 root:devteam /srv/practice/shared
+team-note
+cat: /srv/practice/shared/note.txt: Permission denied
+exit 1    ·    2026-12-22T19:40:51.463Z

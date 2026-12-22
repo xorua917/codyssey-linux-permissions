@@ -2,11 +2,11 @@
 
 먼저 `id`로 유효한 사용자·그룹을 확인한다. `namei -l`로 경로의 각 디렉터리에 탐색권이 있는지 확인한 뒤 `stat`로 마지막 대상의 종류·소유자·모드를 읽는다. 일반 모드 비트에서는 소유자, 일치하는 그룹, 기타 사용자 순으로 적용할 부류를 정한다. 소유자 비트에서 거부됐다고 다른 부류의 비트로 다시 시도하지 않는다.
 
-| 실행한 동작 | 차단한 권한 | 최소 복구 | 재시도 |
+| 오류 원문과 종료값 | 차단한 권한 | /srv/practice에서 최소 복구 | 재시도 결과 |
 |---|---|---|---|
-| 파일 내용을 `cat` | 소유자 읽기 없음, `200` | 파일에 `chmod u+r` | 내용 출력, 종료 0 |
-| `run.sh` 직접 실행 | 소유자 실행 없음, `600` | 파일에 `chmod u+x` | `labops` 출력, 종료 0 |
-| `cd room` | 디렉터리 소유자 탐색 없음, `600` | 디렉터리에 `chmod u+x` | `pwd`로 진입 확인, 종료 0 |
+| `cat: /srv/practice/read.txt: Permission denied` (1) | 파일 200, 소유자 읽기 없음 | `chmod u+r read.txt` | `cat read.txt` → recovered note (0) |
+| `bash: line 1: /srv/practice/run.sh: Permission denied` (126) | 파일 600, 실행 불가 | `chmod u+x run.sh` | `./run.sh` → labops (0) |
+| `bash: line 1: cd: /srv/practice/room: Permission denied` (1) | 디렉터리 600, 탐색 불가 | `chmod u+x room` | `cd room && pwd` → /srv/practice/room (0) |
 
 ### 읽기
 
